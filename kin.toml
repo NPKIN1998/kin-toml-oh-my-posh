@@ -1,0 +1,174 @@
+version = 4
+final_space = true
+console_title_template = '{{ .Shell }} in {{ .Folder }}'
+
+# ─── LEFT PROMPT (line 1) ───
+[[blocks]]
+type = 'prompt'
+alignment = 'left'
+newline = true
+
+  # Directory
+  [[blocks.segments]]
+  type = 'path'
+  style = 'plain'
+  background = 'transparent'
+  foreground = 'blue'
+    [blocks.segments.properties]
+    style = 'full'
+    template = '{{ .Path }}'
+
+  # Git status (polished)
+  [[blocks.segments]]
+  type = 'git'
+  style = 'plain'
+  foreground = 'p:grey'
+  background = 'transparent'
+    [blocks.segments.properties]
+    branch_icon = ''
+    commit_icon = '@'
+    fetch_status = true
+    # Polished template: branch, ahead/behind counts, working/staging counts
+    template = ' {{ .HEAD }}{{ if .BranchStatus }} {{ .BranchStatus }}{{ end }}{{ if .Working.Changed }} ~{{ .Working.Count }}{{ end }}{{ if and (.Working.Changed) (.Staging.Changed) }} {{ end }}{{ if .Staging.Changed }} +{{ .Staging.Count }}{{ end }}'
+
+  # ─── LANGUAGE SEGMENTS (powerline, Nerd Font icons) ───
+
+  # PHP
+  [[blocks.segments]]
+  type = 'command'
+  style = 'powerline'
+  powerline_symbol = ''
+  foreground = '#ffffff'
+  background = '#4063D8'
+    [blocks.segments.properties]
+    shell = 'bash'
+    command = '[ -f composer.json ] && php -r "echo phpversion();" 2>/dev/null || true'
+    ignore_exit_code = true
+    template = '  {{ .Output }} '
+
+  # Python
+  [[blocks.segments]]
+  type = 'python'
+  style = 'powerline'
+  powerline_symbol = ''
+  foreground = '#ffd43b'
+  background = '#306998'
+    [blocks.segments.properties]
+    template = '  {{ .Full }} '
+
+  # Java
+  [[blocks.segments]]
+  type = 'command'
+  style = 'powerline'
+  powerline_symbol = ''
+  foreground = '#ffffff'
+  background = '#4063D8'
+    [blocks.segments.properties]
+    shell = 'bash'
+    command = '[ -f pom.xml ] || [ -f build.gradle ] || [ -f build.gradle.kts ] && java -version 2>&1 | head -1 | sed "s/openjdk //;s/ version //;s/\"/ /g" || true'
+    ignore_exit_code = true
+    template = '  {{ .Output }}'
+
+  # Go
+  [[blocks.segments]]
+  type = 'go'
+  style = 'powerline'
+  powerline_symbol = ''
+  foreground = '#ffffff'
+  background = '#7FD5EA'
+    [blocks.segments.properties]
+    template = '  {{ .Full }} '
+
+  # Kotlin
+  [[blocks.segments]]
+  type = 'kotlin'
+  style = 'powerline'
+  powerline_symbol = ''
+  foreground = '#ffffff'
+  background = '#906cff'
+    [blocks.segments.properties]
+    template = '  {{ .Full }} '
+
+  # Node.js
+  [[blocks.segments]]
+  type = 'node'
+  style = 'powerline'
+  powerline_symbol = ''
+  foreground = '#ffffff'
+  background = '#6CA35E'
+    [blocks.segments.properties]
+    template = '  {{ .Full }} '
+
+  # Rust
+  [[blocks.segments]]
+  type = 'rust'
+  style = 'powerline'
+  powerline_symbol = ''
+  foreground = '#193549'
+  background = '#99908a'
+    [blocks.segments.properties]
+    template = '  {{ .Full }} '
+
+  # Ruby
+  [[blocks.segments]]
+  type = 'ruby'
+  style = 'powerline'
+  powerline_symbol = ''
+  foreground = '#ffffff'
+  background = '#4063D8'
+    [blocks.segments.properties]
+    template = '  {{ .Full }}'
+
+# ─── RIGHT PROMPT (execution time + time) ───
+[[blocks]]
+type = "prompt"
+alignment = "right"
+
+  [[blocks.segments]]
+  type = 'executiontime'
+  style = 'plain'
+  foreground = 'yellow'
+  background = 'transparent'
+    [blocks.segments.properties]
+    threshold = 5000
+    template = '{{ .FormattedMs }}'
+
+  [[blocks.segments]]
+  type = 'time'
+  style = 'plain'
+  foreground = '#d8dee9'
+  background = 'transparent'
+    [blocks.segments.properties]
+    time_format = '15:04:05'
+    template = '{{ .CurrentDate | date "15:04:05" }}'
+
+# ─── PROMPT CHARACTER (line 2, always visible) ───
+[[blocks]]
+type = 'prompt'
+alignment = 'left'
+newline = true
+
+  [[blocks.segments]]
+  type = 'text'
+  style = 'plain'
+  foreground = 'magenta'
+  foreground_templates = [
+    "{{if gt .Code 0}}red{{end}}",
+  ]
+  background = 'transparent'
+    [blocks.segments.properties]
+    template = '❯'
+
+# ─── TRANSIENT & SECONDARY PROMPTS ───
+[transient_prompt]
+  foreground = 'magenta'
+  foreground_templates = [
+    "{{if gt .Code 0}}red{{end}}",
+  ]
+  background = 'transparent'
+  template = '❯ '
+
+[secondary_prompt]
+  foreground = 'magenta'
+  background = 'transparent'
+  template = '❯❯ '
